@@ -1,0 +1,3 @@
+OpenCode GameDev Studio v2.1.0 (2026-12-06)
+OpenCode v2.x · 58 agents · 38 skills · English docs
+Engines: Roblox Studio, Unreal 5.4-5.9, Unity, Godot 4.x, GameMaker

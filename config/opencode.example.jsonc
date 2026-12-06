@@ -1,0 +1,100 @@
+{
+  // OpenCode GameDev Studio — OpenCode v2 global config.
+  // The installer copies this file to ~/.config/opencode/opencode.jsonc
+  // (keeping your old one as *.bak-<timestamp>).
+  // v2 format: servers live in mcp.servers, disabling is "disabled": true.
+  "$schema": "https://opencode.ai/config.json",
+
+  // Default model: the free OpenRouter router.
+  // Connect your own free key with /connect inside OpenCode (or the
+  // OPENROUTER_API_KEY environment variable) — NEVER write the key into this file.
+  // No key ships with this kit. See docs/02.
+  // Alternatives (uncomment one, comment out the line above):
+  // "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+  // "model": "openrouter/google/gemma-4-26b-a4b-it:free",
+  // Free alpha/stealth/preview models (find them on openrouter.ai/models with the
+  // Free filter + alpha/stealth/preview search — the list changes, see docs/02):
+  // "model": "openrouter/stealth/tinsel-alpha",
+  // Local Ollama (ollama pull qwen2.5-coder:7b):
+  // "model": "ollama/qwen2.5-coder:7b",
+  "model": "openrouter/openrouter/free",
+
+  // The kit's lead agent: splits tasks between sub-agents itself.
+  // If the agents aren't installed — use "build" (the built-in one).
+  "default_agent": "game-lead",
+
+  "provider": {
+    // Local Ollama: AI without internet, on your own PC.
+    // Before use: ollama pull qwen2.5-coder:7b
+    // And raise the context: OLLAMA_CONTEXT_LENGTH=32768 (docs/02-free-ai.md)
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (local)",
+      "options": { "baseURL": "http://localhost:11434/v1" },
+      "models": {
+        "qwen2.5-coder:7b":  { "name": "Qwen2.5 Coder 7B (fast, weak PCs)" },
+        "qwen2.5-coder:14b": { "name": "Qwen2.5 Coder 14B (balanced)" },
+        "qwen2.5-coder:32b": { "name": "Qwen2.5 Coder 32B (strong PCs)" },
+        "llama3.1:8b":       { "name": "Llama 3.1 8B (general)" }
+      }
+    }
+  },
+
+  "mcp": {
+    "servers": {
+      // Enable ONLY your engine: "disabled": false for it,
+      // leave true for the rest. Restart OpenCode after editing.
+
+      // --- Roblox Studio: official built-in MCP (stdio, no port) ---
+      // In Studio: Assistant -> ... -> Manage MCP Servers -> Enable.
+      // Windows — the launcher below; macOS — "/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP"
+      "roblox-studio": {
+        "type": "local",
+        "command": ["cmd.exe", "/c", "%LOCALAPPDATA%\\Roblox\\mcp.bat"],
+        "disabled": true
+      },
+
+      // --- Unreal Engine 5.9: built-in Unreal MCP (Streamable HTTP) ---
+      // In the editor: Unreal MCP + All Toolsets plugins, Auto Start Server.
+      // UE 5.4-5.8: use npx ue-mcp init instead (docs/04, server ue-mcp).
+      "unreal": {
+        "type": "remote",
+        "url": "http://127.0.0.1:8000/mcp",
+        "disabled": true
+      },
+
+      // --- Unity: MCP for Unity (CoplayDev), HTTP transport ---
+      // Install the package in Unity, then Window -> MCP for Unity -> Configure.
+      // Port 8080 may be busy — change it in the package settings (docs/05).
+      "unity": {
+        "type": "remote",
+        "url": "http://127.0.0.1:8080/mcp",
+        "disabled": true
+      },
+
+      // --- Godot: Godot MCP Toolkit (plugin in your project) + npm bridge ---
+      // Needs Node.js 22+. The editor listens on 127.0.0.1:6550 (docs/06).
+      "godot": {
+        "type": "local",
+        "command": ["npx", "-y", "@npgamedev/godot-mcp-server"],
+        "disabled": true
+      },
+
+      // --- GameMaker: official gm-cli ResourceTool MCP (stdio) ---
+      // ADD YOUR .yyp file path in the command (docs/07):
+      // "command": ["npx", "-y", "@gamemaker/gm-cli@latest", "resourcetool", "mcp", "--project", "C:/Games/MyGame/MyGame.yyp"]
+      "gamemaker": {
+        "type": "local",
+        "command": ["npx", "-y", "@gamemaker/gm-cli@latest", "resourcetool", "mcp"],
+        "disabled": true
+      },
+
+      // --- Context7: up-to-date library documentation (stop inventing APIs) ---
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp",
+        "oauth": false
+      }
+    }
+  }
+}

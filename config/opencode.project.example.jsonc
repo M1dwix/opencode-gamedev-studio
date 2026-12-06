@@ -1,0 +1,22 @@
+{
+  // Example PROJECT config: drop it into your game project root as opencode.jsonc
+  // and it overrides the global one for this project only.
+  // Needed only if this game wants a different model or its own MCP.
+  "$schema": "https://opencode.ai/config.json",
+
+  // This project's own model (optional — delete the line and the global
+  // one from ~/.config/opencode/opencode.jsonc applies):
+  // "model": "openrouter/openrouter/free",
+
+  // This project enables only Roblox Studio (the rest stay in the global config;
+  // one active server here is enough):
+  "mcp": {
+    "servers": {
+      "roblox-studio": {
+        "type": "local",
+        "command": ["cmd.exe", "/c", "%LOCALAPPDATA%\\Roblox\\mcp.bat"],
+        "disabled": false
+      }
+    }
+  }
+}
