@@ -1,5 +1,12 @@
 # OpenCode GameDev Studio — AI agents for games + for life
 
+![OpenCode GameDev Studio](assets/social-preview.png)
+
+[![Release](https://img.shields.io/github/v/release/M1dwix/opencode-gamedev-studio)](https://github.com/M1dwix/opencode-gamedev-studio/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/M1dwix/opencode-gamedev-studio/total)](https://github.com/M1dwix/opencode-gamedev-studio/releases)
+[![License: MIT](https://img.shields.io/github/license/M1dwix/opencode-gamedev-studio)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/M1dwix/opencode-gamedev-studio)](https://github.com/M1dwix/opencode-gamedev-studio/commits/main)
+
 A ready starter kit on top of the free, open-source **OpenCode**:
 one installer downloads everything you need (Node.js, Git, Python, uv, OpenCode),
 installs **58 game-dev AI agents** and **38 skills**, and connects the engines
