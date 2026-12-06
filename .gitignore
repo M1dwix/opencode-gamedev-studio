@@ -1,0 +1,29 @@
+# Secrets — NEVER commit
+.env
+.env.*
+*.key
+*api*key*
+opencode.json
+!config/opencode.example.jsonc
+!config/opencode.project.example.jsonc
+
+# Local OpenCode state
+.opencode/node_modules/
+.opencode/*.db
+cli.json
+
+# Backups created by installer
+*.bak-*
+*.bak
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Build / packaged archives
+*.zip
+node_modules/
+__pycache__/
