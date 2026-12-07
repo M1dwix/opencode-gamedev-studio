@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/discord-icon.png" width="44" alt="OpenCode GameDev Studio"> <strong>+</strong> <img src="https://cdn.jsdelivr.net/npm/simple-icons/icons/roblox.svg" width="32" alt="Roblox Studio"> <img src="https://cdn.jsdelivr.net/npm/simple-icons/icons/unrealengine.svg" width="32" alt="Unreal Engine"> <img src="https://cdn.jsdelivr.net/npm/simple-icons/icons/unity.svg" width="32" alt="Unity"> <img src="https://cdn.jsdelivr.net/npm/simple-icons/icons/godotengine.svg" width="32" alt="Godot"> <img src="https://cdn.jsdelivr.net/npm/simple-icons/icons/gamemaker.svg" width="32" alt="GameMaker">
+  <img src="assets/discord-icon.png" width="44" alt="OpenCode GameDev Studio"> <strong>+</strong> <img src="https://cdn.simpleicons.org/roblox/E2231A" width="32" alt="Roblox Studio"> <img src="https://cdn.simpleicons.org/unrealengine/4D8DFF" width="32" alt="Unreal Engine"> <img src="https://cdn.simpleicons.org/unity/9E9EA7" width="32" alt="Unity"> <img src="https://cdn.simpleicons.org/godotengine/478CBF" width="32" alt="Godot"> <img src="https://cdn.simpleicons.org/gamemaker/00C853" width="32" alt="GameMaker">
 </p>
 
 <h1 align="center">OpenCode GameDev Studio</h1>
