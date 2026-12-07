@@ -13,7 +13,7 @@ storm, and errors get fixed to the end instead of being papered over.
 | Auditor | `qa-lead` | Reads Output/console, finds script errors and broken references, runs playtests, checks regressions | Doesn't fix bugs itself; makes no design decisions |
 | Executor | `lead-programmer` | Fixes targeted issues from the audit report; writes new logic per engine conventions | Doesn't silently rewrite architecture or "fix along the way" other people's systems |
 
-Order: **explore (map) → qa-lead (audit, report) → lead-programmer (fixes) → qa-lead (re-verify)**.
+Order: **explore (map) → qa-lead (audit, writes staging queue) → lead-programmer (executes queue) → qa-lead (re-verifies queue items)**.
 Never skip the audit for "obvious" bugs in the engine.
 
 ## Hard rules
@@ -21,7 +21,19 @@ Never skip the audit for "obvious" bugs in the engine.
 ### R1. Audit is strictly read-only
 Explore and qa-lead only read: files, search, scene/DataModel snapshots via MCP,
 logs, playtests without saving edits. Writes happen only by lead-programmer
-from a confirmed report — or by the user.
+executing the staging queue (R1a) — or by the user.
+The one exception: qa-lead writes its findings into the staging queue file
+itself. That file is the audit output, not a project edit.
+
+### R1a. Staging queue (audit → executor handoff)
+qa-lead writes findings to `.opencode/audit-queue.md` — one ordered item per
+issue, each with: severity, exact path/object, symptom, log/evidence line,
+and the proposed change (a concrete diff or action, not a free-form complaint).
+lead-programmer is a dumb executor of that queue: works top-to-bottom, ticks
+each item off when done, adds nothing on its own. If an item is impossible or
+unclear, it goes back to qa-lead with a note instead of being reinvented.
+qa-lead re-verifies completed items and strikes them from the queue.
+No queue file, no edits.
 
 ### R2. At most 1–2 parallel MCP requests
 To the engine: no more than 1–2 parallel requests, no "one request per object"

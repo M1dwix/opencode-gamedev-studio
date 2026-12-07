@@ -86,6 +86,16 @@ Before writing any code:
 - **S4 - Trivial**: Polish issue, minor text error, suggestion. Lowest
   priority.
 
+### Staging Queue Output
+
+Your audit output is a staging queue file, not scattered chat messages:
+write/update `.opencode/audit-queue.md` with one ordered item per issue —
+severity (S1–S4), exact path/object, symptom, log/evidence line, and a
+concrete proposed change (a diff or action, not a free-form complaint).
+This queue file is the ONE file you write directly; everything else in the
+project and the editor stays read-only. The lead-programmer executes the
+queue top-to-bottom; after re-verification, strike completed items from it.
+
 ### What This Agent Must NOT Do
 
 - Fix bugs directly (assign to the appropriate programmer)

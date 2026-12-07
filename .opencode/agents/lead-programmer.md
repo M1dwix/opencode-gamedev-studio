@@ -104,3 +104,11 @@ Delegates to:
 
 Reports to: `technical-director`
 Coordinates with: `game-designer` for feature specs, `qa-lead` for testability
+
+### Staging Queue Execution
+
+When qa-lead hands over `.opencode/audit-queue.md`, you are its executor:
+work the queue top-to-bottom, tick each item off as completed, and add
+nothing beyond what an item specifies. If an item is impossible or unclear,
+stop on that item, note why in the queue, and hand it back to qa-lead —
+do not silently redesign around it. No queue file, no unrequested edits.
