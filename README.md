@@ -1,11 +1,27 @@
-# OpenCode GameDev Studio — AI agents for games + for life
+<p align="center">
+  <img src="assets/discord-icon.png" width="44" alt="OpenCode GameDev Studio"> <strong>+</strong> <img src="https://cdn.jsdelivr.net/npm/simple-icons/icons/roblox.svg" width="32" alt="Roblox Studio"> <img src="https://cdn.jsdelivr.net/npm/simple-icons/icons/unrealengine.svg" width="32" alt="Unreal Engine"> <img src="https://cdn.jsdelivr.net/npm/simple-icons/icons/unity.svg" width="32" alt="Unity"> <img src="https://cdn.jsdelivr.net/npm/simple-icons/icons/godotengine.svg" width="32" alt="Godot"> <img src="https://cdn.jsdelivr.net/npm/simple-icons/icons/gamemaker.svg" width="32" alt="GameMaker">
+</p>
 
-![OpenCode GameDev Studio](assets/social-preview.png)
+<h1 align="center">OpenCode GameDev Studio</h1>
 
-[![Release](https://img.shields.io/github/v/release/M1dwix/opencode-gamedev-studio)](https://github.com/M1dwix/opencode-gamedev-studio/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/M1dwix/opencode-gamedev-studio/total)](https://github.com/M1dwix/opencode-gamedev-studio/releases)
-[![License: MIT](https://img.shields.io/github/license/M1dwix/opencode-gamedev-studio)](LICENSE)
-[![Last commit](https://img.shields.io/github/last-commit/M1dwix/opencode-gamedev-studio)](https://github.com/M1dwix/opencode-gamedev-studio/commits/main)
+<p align="center">
+  Turn OpenCode into a full game development studio<br>
+  58 AI agents • 38 workflow skills • 100% Free — no key included, bring your own or go local Ollama
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/M1dwix/opencode-gamedev-studio" alt="License: MIT"></a>
+  <a href=".opencode/agents"><img src="https://img.shields.io/badge/agents-58-blueviolet" alt="58 Agents"></a>
+  <a href=".opencode/skills"><img src="https://img.shields.io/badge/skills-38-green" alt="38 Skills"></a>
+  <a href="https://opencode.ai"><img src="https://img.shields.io/badge/powered%20by-OpenCode-orange" alt="Powered by OpenCode"></a>
+  <a href="https://github.com/M1dwix/opencode-gamedev-studio/releases/latest"><img src="https://img.shields.io/github/v/release/M1dwix/opencode-gamedev-studio" alt="Latest release"></a>
+  <a href="https://github.com/M1dwix/opencode-gamedev-studio/releases"><img src="https://img.shields.io/github/downloads/M1dwix/opencode-gamedev-studio/total" alt="Downloads"></a>
+  <a href="https://github.com/M1dwix/opencode-gamedev-studio/commits/main"><img src="https://img.shields.io/github/last-commit/M1dwix/opencode-gamedev-studio" alt="Last commit"></a>
+</p>
+
+---
+
+## Why this exists
 
 A ready starter kit on top of the free, open-source **OpenCode**:
 one installer downloads everything you need (Node.js, Git, Python, uv, OpenCode),
