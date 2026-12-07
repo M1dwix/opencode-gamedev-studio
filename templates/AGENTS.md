@@ -29,16 +29,34 @@ itself. That file is the audit output, not a project edit.
 qa-lead writes findings to `.opencode/audit-queue.md` — one ordered item per
 issue, each with: severity, exact path/object, symptom, log/evidence line,
 and the proposed change (a concrete diff or action, not a free-form complaint).
+The queue header pins the audited revision (git HEAD when the project is
+versioned; otherwise scene/prefab file hashes or mtimes plus audit time) —
+so anyone can tell what state the findings describe.
 lead-programmer is a dumb executor of that queue: works top-to-bottom, ticks
 each item off when done, adds nothing on its own. If an item is impossible or
 unclear, it goes back to qa-lead with a note instead of being reinvented.
 qa-lead re-verifies completed items and strikes them from the queue.
+QA re-reads the console/logs after **each** completed item, before the next
+one starts — per-change verification is cheaper than untangling five fixes
+at the end. If the current revision no longer matches the pinned one, the
+queue is **stale**: lead-programmer stops, marks it stale, and hands it back
+to qa-lead for re-audit instead of executing against a changed scene.
 No queue file, no edits.
 
-### R2. At most 1–2 parallel MCP requests
+### R2. The editor is a single lock (at most 1–2 parallel MCP requests)
 To the engine: no more than 1–2 parallel requests, no "one request per object"
 loops, no fan-outs into one editor. One task — one engine. Wait for the answer,
 then take the next step.
+Treat the live editor connection as a single lock: exactly one agent holds it
+at a time, and only the lock holder (the implementer executing the queue) may
+make MCP write calls. Mapper/QA get read-only access; a second implementer
+waits for the lock instead of opening a parallel session. Release the lock
+between queue items so QA can re-read the console per change (R1a).
+Split work by ownership, not task type: one agent owns a given scene/prefab/
+level at a time — scene and prefab files are merge nightmares, so two agents
+never edit the same one concurrently. Separate git worktrees only help for
+code-only work outside the editor; merge those back one at a time.
+Editor/scene work stays serialized through the queue.
 
 ### R3. Self-repair: log → cause → fix → re-verify
 1. Read the log (Studio Output / Unreal Output Log / console) — don't guess.

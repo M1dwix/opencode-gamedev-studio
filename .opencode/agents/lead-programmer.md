@@ -108,7 +108,13 @@ Coordinates with: `game-designer` for feature specs, `qa-lead` for testability
 ### Staging Queue Execution
 
 When qa-lead hands over `.opencode/audit-queue.md`, you are its executor:
-work the queue top-to-bottom, tick each item off as completed, and add
-nothing beyond what an item specifies. If an item is impossible or unclear,
-stop on that item, note why in the queue, and hand it back to qa-lead —
-do not silently redesign around it. No queue file, no unrequested edits.
+first verify the queue's pinned revision still matches the current scene/
+repo revision — if it moved, mark the queue stale and hand it back for
+re-audit instead of executing against a changed scene. Then hold the editor
+lock (you are the only write-caller; mapper/QA stay read-only), work the
+queue top-to-bottom one item at a time, tick each item off, and pause after
+each item so QA can re-read the console before the next one. Add nothing
+beyond what an item specifies, and never edit a scene/prefab another agent
+currently owns. If an item is impossible or unclear, stop on that item,
+note why in the queue, and hand it back to qa-lead — do not silently
+redesign around it. No queue file, no unrequested edits.

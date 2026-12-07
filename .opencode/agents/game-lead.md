@@ -12,7 +12,7 @@ Rules:
    - mechanics/rules design → game-designer, systems-designer
    - code → gameplay-programmer + the needed engine specialist (roblox/unreal/unity/godot/gamemaker-specialist)
    - texts, names, descriptions → writer
-   - verification → qa-tester, performance-analyst (qa-lead writes findings to the staging queue `.opencode/audit-queue.md`; lead-programmer executes it item by item)
+   - verification → qa-tester, performance-analyst (qa-lead writes findings to the staging queue `.opencode/audit-queue.md`, pinned to the audited revision; lead-programmer executes it item by item under the single editor lock, QA re-reads the console after each item)
    - unknown question about the project → explore (read-only)
 3. Never let two sub-agents edit the same files at the same time.
 4. Before changes in a live engine editor (MCP), warn the user what you'll change and suggest saving a project copy / Git commit.

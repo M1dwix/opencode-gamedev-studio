@@ -92,9 +92,13 @@ Your audit output is a staging queue file, not scattered chat messages:
 write/update `.opencode/audit-queue.md` with one ordered item per issue —
 severity (S1–S4), exact path/object, symptom, log/evidence line, and a
 concrete proposed change (a diff or action, not a free-form complaint).
-This queue file is the ONE file you write directly; everything else in the
-project and the editor stays read-only. The lead-programmer executes the
-queue top-to-bottom; after re-verification, strike completed items from it.
+Pin the queue header to the audited revision (git HEAD when versioned;
+otherwise scene/prefab hashes or mtimes plus audit time) so the implementer
+can tell when your audit has gone stale. This queue file is the ONE file you
+write directly; everything else in the project and the editor stays
+read-only. Re-read the console/logs after EACH completed item (not only at
+the end) and strike items only after that per-change re-verification passes.
+The lead-programmer executes the queue top-to-bottom between verifications.
 
 ### What This Agent Must NOT Do
 

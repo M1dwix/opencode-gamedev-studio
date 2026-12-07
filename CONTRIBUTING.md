@@ -57,6 +57,24 @@ Windows quick checks:
 Get-ChildItem $env:USERPROFILE\.config\opencode\*.bak-* | Sort-Object LastWriteTime -Descending | Select-Object -First 3
 ```
 
+## Evaluating models on the engine loop
+
+Judge candidate models on the whole engine loop, not on chat answers alone —
+chat quality hides failure modes that only appear with real tool calls. Run
+the same small engine task (one or two staging-queue items) end-to-end and
+score:
+
+- **Tool calls:** correct MCP tools and arguments, no invented APIs/objects.
+- **Console diagnosis:** finds the real error line/object from Output,
+  doesn't guess at symptoms.
+- **Role split:** auditor stays read-only (staging queue only), implementer
+  stays inside the queue and its pinned revision, editor lock respected.
+- **Per-change verification:** QA re-reads the console after each fix, not
+  just at the end.
+
+Record model, engine, task and these four checks per run when comparing
+models for the kit defaults.
+
 ## Agents and skills
 
 New agents go to `.opencode/agents/<name>.md` with `description` + `mode`
